@@ -1,0 +1,16 @@
+
+CYBER INCIDENT EVIDENCE REPORT
+================================
+
+Evidence Type: Authentication Log
+Incident ID: INC-2026-001
+Date: 22 November 2026
+
+[08:10:12] INFO - User admin logged in successfully.
+[08:12:45] WARNING - Multiple failed login attempts detected.
+[08:13:02] WARNING - Failed login attempt from IP 192.168.1.105.
+[08:14:18] ERROR - Unauthorized access attempt detected.
+[08:15:30] INFO - Security monitoring alert generated.
+[08:16:05] INFO - Incident recorded for investigation.
+
+END OF EVIDENCE REPORT

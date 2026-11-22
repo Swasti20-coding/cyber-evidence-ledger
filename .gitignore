@@ -1,0 +1,28 @@
+
+# Python
+__pycache__/
+*.py[cod]
+backend/venv/
+backend/venv312/
+
+# Local evidence and database
+backend/uploads/*
+!backend/uploads/.gitkeep
+backend/evidence.db
+
+# Node.js
+blockchain/node_modules/
+
+# Generated Hardhat files
+blockchain/artifacts/
+blockchain/cache/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Editor and OS files
+.vscode/
+.DS_Store
+Thumbs.db
