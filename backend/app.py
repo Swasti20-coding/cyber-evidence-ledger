@@ -671,6 +671,33 @@ def custody_history(evidence_id):
     """, evidence=evidence, history=history)
 
 
+@app.route("/test-tamper/<int:evidence_id>", methods=["POST"])
+def test_tamper(evidence_id):
+    # Test-only route. Disabled unless explicitly enabled.
+    if os.environ.get("ENABLE_TAMPER_TEST") != "true":
+        return "Tamper testing is disabled.", 403
+
+    connection = get_db_connection()
+    evidence = connection.execute(
+        "SELECT * FROM evidence WHERE id = ?",
+        (evidence_id,)
+    ).fetchone()
+    connection.close()
+
+    if evidence is None:
+        return "Evidence not found.", 404
+
+    file_path = os.path.join(UPLOAD_FOLDER, evidence["filename"])
+
+    if not os.path.isfile(file_path):
+        return "Evidence file not found.", 404
+
+    with open(file_path, "ab") as file:
+        file.write(b"\nTEST MODIFICATION")
+
+    return "Test modification applied. Now verify this evidence."
+
+
 # ---------------- RUN APPLICATION ----------------
 
 if __name__ == "__main__":
